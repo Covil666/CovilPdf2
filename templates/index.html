@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Covil PDF — crie currículos profissionais com vários modelos e converta imagens, textos e Word para PDF. Grátis e sem cadastro.">
+<title>Covil PDF — Criar currículo e converter para PDF</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#f5f6fa; --card:#fff; --ink:#0f172a; --muted:#64748b; --faint:#94a3b8;
+    --line:#e5e9f2; --line-2:#eef1f7;
+    --indigo:#6366f1; --blue:#2563eb; --cyan:#06b6d4; --violet:#7c3aed;
+    --grad:linear-gradient(135deg,#6366f1 0%,#2563eb 55%,#06b6d4 115%);
+    --radius:20px;
+    --shadow:0 12px 34px rgba(15,23,42,.08),0 2px 6px rgba(15,23,42,.04);
+    --shadow-lg:0 24px 60px rgba(15,23,42,.16),0 4px 14px rgba(15,23,42,.06);
+    --ring:0 0 0 4px rgba(99,102,241,.16);
+  }
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(900px 480px at 85% -120px, rgba(99,102,241,.10), transparent 60%),
+      radial-gradient(800px 440px at -10% 240px, rgba(6,182,212,.08), transparent 60%),
+      var(--bg);
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#c7d2fe}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Hero ---------- */
+  header{
+    position:relative; overflow:hidden; color:#fff;
+    background:
+      radial-gradient(620px 340px at 88% -60px, rgba(6,182,212,.38), transparent 62%),
+      radial-gradient(560px 320px at 6% 110%, rgba(124,58,237,.42), transparent 62%),
+      linear-gradient(140deg,#0b1226 0%,#16215c 52%,#1d3f9e 100%);
+  }
+  header::after{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+    background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:radial-gradient(720px 360px at 50% 0%,#000 30%,transparent 75%);
+            mask-image:radial-gradient(720px 360px at 50% 0%,#000 30%,transparent 75%);
+  }
+  header .wrap{position:relative;z-index:1}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;min-width:0}
+  .logo-mark{
+    width:44px;height:44px;flex:0 0 44px;border-radius:13px;display:grid;place-items:center;
+    background:var(--grad); box-shadow:0 10px 24px rgba(37,99,235,.45),inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .brand-name{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.05;white-space:nowrap}
+  .brand-name em{font-style:normal;background:linear-gradient(90deg,#a5b4fc,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .brand-sub{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#a5b4fc;margin-top:3px}
+  .nav-links{display:flex;gap:8px;align-items:center}
+  .nav-link{
+    border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.07); color:#e2e8f0;
+    padding:9px 16px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;
+    backdrop-filter:blur(6px); transition:.18s; font-family:inherit;
+  }
+  .nav-link:hover{background:rgba(255,255,255,.16);color:#fff;transform:translateY(-1px)}
+  .nav-link.solid{background:#fff;color:#16215c;border-color:#fff}
+  .nav-link.solid:hover{background:#e0e7ff}
+  @media(max-width:680px){.nav{flex-wrap:wrap}.nav-links{width:100%}.nav-link{flex:1;text-align:center}}
+
+  .hero{text-align:center;padding:38px 0 92px;max-width:760px;margin:0 auto}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.2);color:#c7d2fe;font-size:12.5px;font-weight:700;
+    padding:7px 14px;border-radius:999px;letter-spacing:.02em;
+  }
+  .hero h1{margin:22px 0 0;font-size:clamp(36px,6vw,56px);line-height:1.06;letter-spacing:-.035em;font-weight:850}
+  .hero h1 .grad{background:linear-gradient(90deg,#a5b4fc,#67e8f9 60%,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{margin:18px auto 0;max-width:620px;font-size:17.5px;line-height:1.65;color:#c3cdf5}
+  .hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+  .cta{
+    border:0;cursor:pointer;font-family:inherit;font-weight:750;font-size:15.5px;
+    padding:14px 24px;border-radius:14px;transition:.18s;display:inline-flex;align-items:center;gap:9px;
+  }
+  .cta-primary{background:#fff;color:#16215c;box-shadow:0 14px 30px rgba(2,6,23,.35)}
+  .cta-primary:hover{transform:translateY(-2px);box-shadow:0 20px 38px rgba(2,6,23,.42);background:#eef2ff}
+  .cta-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.28)}
+  .cta-ghost:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}
+  .hero-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:650;color:#dbe4ff;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);padding:6px 12px;border-radius:999px;
+  }
+  .chip b{color:#67e8f9;font-weight:800}
+
+  /* ---------- Conteúdo ---------- */
+  main{max-width:1100px;margin:-58px auto 0;padding:0 20px 8px;position:relative;z-index:2}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:26px;margin-bottom:18px;
+    animation:fadeUp .45s ease both;
+  }
+  @media(max-width:640px){
+    .card{padding:20px}
+    .actions .btn{flex:1 1 100%;justify-content:center}
+    .hero-ctas .cta{flex:1 1 100%;justify-content:center}
+    .tabs{width:100%}
+    .tab{flex:1;justify-content:center;padding:11px 12px}
+    .drop{padding:34px 16px}
+    .hero{padding-bottom:84px}
+  }
+  h2{margin:0 0 6px;font-size:20px;letter-spacing:-.015em;display:flex;align-items:center;gap:10px}
+  h2 .ico{
+    width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;font-size:17px;
+    background:linear-gradient(135deg,#eef2ff,#e0f2fe);border:1px solid var(--line-2);
+  }
+  h3{margin:28px 0 12px;font-size:16px;border-bottom:1px solid var(--line-2);padding-bottom:10px;display:flex;align-items:center;gap:9px}
+  .sub{color:var(--muted);margin:0 0 18px;line-height:1.6;font-size:14.5px}
+
+  /* Abas */
+  .tabs{
+    display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:6px;box-shadow:var(--shadow);width:fit-content;max-width:100%;margin:0 auto 20px;flex-wrap:wrap;justify-content:center;
+  }
+  .tab{
+    border:0;background:transparent;padding:11px 22px;border-radius:999px;cursor:pointer;
+    font-weight:700;font-size:15px;color:var(--muted);font-family:inherit;transition:.18s;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .tab:hover{color:var(--ink)}
+  .tab.active{background:var(--grad);color:#fff;box-shadow:0 8px 20px rgba(79,70,229,.35)}
+
+  /* Formulário */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  @media(max-width:720px){.grid,.grid3{grid-template-columns:1fr}}
+  label{display:block;font-size:12.5px;font-weight:700;margin-bottom:6px;color:#475569;letter-spacing:.01em}
+  input,textarea,select{
+    width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;
+    font-size:16px;background:#f8fafc;color:var(--ink);outline:none;font-family:inherit;transition:.16s;
+  }
+  input::placeholder,textarea::placeholder{color:var(--faint)}
+  input:hover,textarea:hover,select:hover{border-color:#cbd5e1}
+  input:focus,textarea:focus,select:focus{border-color:var(--indigo);background:#fff;box-shadow:var(--ring)}
+  textarea{min-height:92px;resize:vertical;line-height:1.55}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+
+  .item{border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px;background:linear-gradient(180deg,#fbfcfe,#f8fafc)}
+  .item-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+  .item-head b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#475569}
+
+  /* Botões */
+  .btn{border:0;border-radius:13px;padding:13px 22px;font-weight:750;cursor:pointer;font-size:15px;font-family:inherit;transition:.18s;display:inline-flex;align-items:center;gap:8px}
+  .btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 24px rgba(79,70,229,.32)}
+  .btn-primary:hover{transform:translateY(-1.5px);box-shadow:0 16px 32px rgba(79,70,229,.4)}
+  .btn-primary:active{transform:translateY(0)}
+  .btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:#a5b4fc;background:#eef2ff;transform:translateY(-1px)}
+  .btn-small{background:#eef2ff;color:#3730a3;padding:9px 15px;font-size:13.5px;border-radius:10px;box-shadow:none}
+  .btn-small:hover{background:#e0e7ff;transform:translateY(-1px)}
+  .btn-danger{background:#fff1f2;color:#be123c;border:1px solid #fecdd3;padding:8px 13px;font-size:12.5px;border-radius:9px}
+  .btn-danger:hover{background:#ffe4e6}
+  .actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:22px}
+  .loading{opacity:.6;pointer-events:none}
+
+  /* Modelos */
+  .templates{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  @media(max-width:720px){.templates{grid-template-columns:1fr}}
+  .tpl{
+    position:relative;border:1.5px solid var(--line);border-radius:18px;padding:20px;cursor:pointer;
+    background:#fff;transition:.2s;
+  }
+  .tpl:hover{border-color:#a5b4fc;transform:translateY(-3px);box-shadow:0 16px 34px rgba(15,23,42,.1)}
+  .tpl.selected{border-color:var(--indigo);background:linear-gradient(180deg,#f5f7ff,#fff);box-shadow:var(--ring),0 14px 30px rgba(79,70,229,.14)}
+  .tpl-name{font-size:16.5px;font-weight:800;letter-spacing:-.01em;padding-right:110px}
+  .tpl p{margin:6px 0 14px;color:var(--muted);font-size:13.5px;line-height:1.55;min-height:42px}
+  .tpl-badge{
+    position:absolute;top:18px;right:16px;font-size:11px;font-weight:800;letter-spacing:.04em;
+    padding:6px 11px;border-radius:999px;background:#eef2ff;color:#6366f1;border:1px solid #e0e7ff;transition:.18s;
+  }
+  .tpl.selected .tpl-badge{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(79,70,229,.3)}
+
+  /* Mini pré-visualização de CV */
+  .pv{
+    height:122px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;
+    box-shadow:0 4px 12px rgba(15,23,42,.06);padding:12px;position:relative;
+  }
+  .pv i{display:block;height:6px;border-radius:3px;background:#e2e8f0;margin:6px 0}
+  .pv .rule{height:1px;background:#e2e8f0;margin:8px 0;border-radius:0}
+  .pv-modern{padding:0}
+  .pv-modern-top{padding:13px 14px 11px;background:var(--blue)}
+  .pv-modern-top i{background:rgba(255,255,255,.75)}
+  .pv-modern-top i:first-child{width:46%;height:10px;background:#fff}
+  .pv-modern-top i:last-child{width:30%;margin-bottom:0;background:rgba(255,255,255,.55)}
+  .pv-modern .pv-body{padding:10px 14px}
+  .pv-classic .ttl{width:44%;height:11px;background:#334155;margin:2px auto 0}
+  .pv-classic .sub-line{width:28%;margin:7px auto 0;background:#cbd5e1}
+  .pv-classic .thick{height:2.5px;background:#334155;margin:10px 0}
+  .pv-minimal .ttl{width:36%;height:10px;background:#64748b;margin:8px auto 0}
+  .pv-minimal .sub-line{width:24%;margin:8px auto 0;background:#cbd5e1}
+  .pv-minimal i{background:#e8edf5}
+  .pv-sidebar{padding:0;display:flex}
+  .pv-side{flex:0 0 34%;background:#f0fdfa;border-right:1px solid #ccfbf1;padding:12px 10px}
+  .pv-side i{background:#99f6e4}
+  .pv-side i:first-child{background:#0f766e;width:70%}
+  .pv-main{flex:1;padding:12px 12px}
+  .pv-main .ttl{width:55%;height:11px;background:#0f766e;margin:0 0 4px}
+
+  /* Conversor */
+  .drop{
+    border:2px dashed #a5b4fc;border-radius:20px;padding:44px 22px;text-align:center;cursor:pointer;
+    background:radial-gradient(420px 200px at 50% 0%,rgba(99,102,241,.09),transparent 70%),#fbfcff;transition:.18s;
+  }
+  .drop:hover,.drop.over{border-color:var(--indigo);background:radial-gradient(420px 200px at 50% 0%,rgba(99,102,241,.14),transparent 70%),#eef2ff;transform:translateY(-1px)}
+  .drop .icon{
+    width:66px;height:66px;margin:0 auto 14px;border-radius:20px;display:grid;place-items:center;font-size:30px;
+    background:var(--grad);box-shadow:0 14px 28px rgba(79,70,229,.3);
+  }
+  .drop b.big{font-size:18px;letter-spacing:-.01em}
+  .formats{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+  .fmt{background:#fff;border:1px solid var(--line);color:#475569;padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:750;letter-spacing:.03em}
+  #fileName{display:none;margin-top:14px;font-weight:750;color:#3730a3;background:#eef2ff;border:1px solid #e0e7ff;padding:9px 14px;border-radius:10px}
+  #fileName.show{display:inline-block}
+
+  .msg{display:none;padding:14px 16px;border-radius:13px;margin-top:16px;line-height:1.55;font-size:14.5px;border:1px solid transparent}
+  .msg.ok{display:block;background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
+  .msg.err{display:block;background:#fff1f2;color:#9f1239;border-color:#fecdd3}
+  .hidden{display:none!important}
+
+  /* Como funciona */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+  .step{display:flex;gap:14px;align-items:flex-start}
+  .step-num{
+    width:38px;height:38px;flex:0 0 38px;border-radius:12px;display:grid;place-items:center;
+    font-weight:850;font-size:16px;color:#fff;background:var(--grad);box-shadow:0 8px 18px rgba(79,70,229,.28);
+  }
+  .step b{display:block;font-size:15px;margin-bottom:3px}
+  .step p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+
+  footer{max-width:1100px;margin:6px auto 0;padding:26px 20px 38px;color:var(--muted);font-size:13px;line-height:1.7;text-align:center}
+  footer .f-brand{font-weight:800;color:var(--ink);font-size:14px}
+  footer .f-brand em{font-style:normal;color:var(--blue)}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" aria-label="Covil PDF — início">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">Covil <em>PDF</em></span>
+          <span class="brand-sub">Currículos &amp; Conversor</span>
+        </span>
+      </a>
+      <div class="nav-links">
+        <button type="button" class="nav-link" onclick="goTab('resume')">📝 Criar currículo</button>
+        <button type="button" class="nav-link solid" onclick="goTab('convert')">🔄 Converter PDF</button>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <span class="hero-badge">✨ Grátis • Sem cadastro • Direto no navegador</span>
+      <h1>Crie seu currículo.<br>Converta para <span class="grad">PDF</span>.</h1>
+      <p>No <b style="color:#fff">Covil PDF</b> você monta um currículo profissional em minutos, escolhe entre 4 modelos e baixa o arquivo pronto — ou converte imagens, textos e Word para PDF em segundos.</p>
+      <div class="hero-ctas">
+        <button type="button" class="cta cta-primary" onclick="goTab('resume')">📝 Criar meu currículo</button>
+        <button type="button" class="cta cta-ghost" onclick="goTab('convert')">🔄 Converter um arquivo</button>
+      </div>
+      <div class="hero-chips">
+        <span class="chip"><b>✓</b> 4 modelos profissionais</span>
+        <span class="chip"><b>✓</b> Texto selecionável</span>
+        <span class="chip"><b>✓</b> PNG, JPG, TXT e DOCX</span>
+        <span class="chip"><b>✓</b> Download na hora</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="app">
+  <div class="tabs">
+    <button class="tab active" data-tab="resume" onclick="showTab('resume',this)">📝 Criar currículo</button>
+    <button class="tab" data-tab="convert" onclick="showTab('convert',this)">🔄 Converter para PDF</button>
+  </div>
+
+  <!-- ===== CURRÍCULO ===== -->
+  <section id="tab-resume">
+    <form id="resumeForm" onsubmit="return false">
+      <div class="card">
+        <h2><span class="ico">👤</span> Seus dados</h2>
+        <p class="sub">Preencha abaixo. Só o nome é recomendado — o restante você pode deixar em branco se não tiver.</p>
+
+        <div class="grid">
+          <div><label for="name">Nome completo *</label><input id="name" placeholder="Ex.: Maria Silva" value="Maria Silva"></div>
+          <div><label for="title">Cargo / profissão</label><input id="title" placeholder="Ex.: Desenvolvedora de Software"></div>
+        </div>
+        <div class="grid" style="margin-top:14px">
+          <div><label for="email">E-mail</label><input id="email" type="email" placeholder="voce@email.com"></div>
+          <div><label for="phone">Telefone / WhatsApp</label><input id="phone" placeholder="(11) 99999-0000"></div>
+        </div>
+        <div class="grid" style="margin-top:14px">
+          <div><label for="location">Cidade / Localização</label><input id="location" placeholder="São Paulo, BR"></div>
+          <div><label for="website">Site / LinkedIn / Portfólio</label><input id="website" placeholder="seusite.com ou linkedin.com/in/voce"></div>
+        </div>
+
+        <label for="summary" style="margin-top:18px">Resumo profissional</label>
+        <textarea id="summary" placeholder="2 a 4 linhas falando de quem você é, sua experiência e seu maior diferencial..."></textarea>
+      </div>
+
+      <div class="card">
+        <div class="item-head">
+          <h2 style="margin:0"><span class="ico">💼</span> Experiência e formação</h2>
+          <button type="button" class="btn btn-small" onclick="addExp()">+ Adicionar experiência</button>
+        </div>
+        <p class="sub" style="margin-top:10px">Liste do emprego mais recente para o mais antigo. Seja específico nos resultados: números ajudam!</p>
+        <div id="expList"></div>
+
+        <h3>🎓 Formação <span style="margin-left:auto"></span></h3>
+        <div class="item-head" style="margin-top:-4px"><span></span><button type="button" class="btn btn-small" onclick="addEdu()">+ Adicionar formação</button></div>
+        <div id="eduList"></div>
+
+        <h3>🛠️ Habilidades</h3>
+        <label for="skills">Uma por linha (ou separadas por vírgula)</label>
+        <textarea id="skills" placeholder="Python&#10;Excel avançado&#10;Atendimento ao cliente&#10;Inglês técnico..."></textarea>
+
+        <h3>🌍 Idiomas</h3>
+        <div class="grid">
+          <div><label for="lang1">Idioma 1</label><input id="lang1" placeholder="Ex.: Inglês"></div>
+          <div><label for="lang1level">Nível</label>
+            <select id="lang1level"><option>Básico</option><option selected>Intermediário</option><option>Avançado</option><option>Fluente</option><option>Nativo</option></select>
+          </div>
+        </div>
+        <div class="grid" style="margin-top:12px">
+          <div><label for="lang2">Idioma 2</label><input id="lang2" placeholder="Ex.: Espanhol (opcional)"></div>
+          <div><label for="lang2level">Nível</label>
+            <select id="lang2level"><option>Básico</option><option selected>Intermediário</option><option>Avançado</option><option>Fluente</option><option>Nativo</option></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="ico">🎨</span> Escolha o modelo</h2>
+        <p class="sub">Clique em um modelo para selecionar. Você pode gerar de novo com outro modelo quantas vezes quiser — o download é imediato.</p>
+        <div class="templates" id="templateGrid"></div>
+
+        <div id="resumeMsg" class="msg" role="status"></div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btnGenerate" onclick="generateResume()">📥 Gerar e baixar meu PDF</button>
+          <button type="button" class="btn btn-ghost" onclick="fillExample()">✏️ Preencher com exemplo</button>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <!-- ===== CONVERTER ===== -->
+  <section id="tab-convert" class="hidden">
+    <div class="card">
+      <h2><span class="ico">🔄</span> Converter arquivo para PDF</h2>
+      <p class="sub">Arraste um arquivo ou clique para escolher. Imagens viram PDF com 1 página por foto. Textos e Word viram PDF com texto selecionável.</p>
+
+      <div class="drop" id="drop" onclick="document.getElementById('fileInput').click()" role="button" tabindex="0" aria-label="Selecionar arquivo para converter">
+        <div class="icon">📁</div>
+        <b class="big">Arraste o arquivo aqui</b>
+        <div style="color:var(--muted);margin-top:6px;font-size:14.5px">ou clique para selecionar do computador/celular</div>
+        <div><span id="fileName"></span></div>
+        <div class="formats">
+          <span class="fmt">PNG</span><span class="fmt">JPG</span><span class="fmt">GIF</span><span class="fmt">BMP</span><span class="fmt">WEBP</span>
+          <span class="fmt">TXT</span><span class="fmt">MD</span><span class="fmt">CSV</span><span class="fmt">DOCX</span>
+        </div>
+      </div>
+      <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.gif,.bmp,.tiff,.tif,.webp,.txt,.text,.md,.csv,.log,.docx" class="hidden">
+
+      <div id="convertMsg" class="msg" role="status"></div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="btnConvert" onclick="convertFile()">🔄 Converter para PDF e baixar</button>
+      </div>
+      <p class="hint" style="margin-top:16px">📄 <b>DOCX:</b> o texto, títulos e listas são preservados; formatação visual complexa (cores, caixas de texto) pode ser simplificada.</p>
+    </div>
+  </section>
+
+  <!-- ===== Como funciona ===== -->
+  <div class="card">
+    <h2><span class="ico">⚡</span> Como funciona</h2>
+    <p class="sub">Simples assim — sem cadastro, sem complicação:</p>
+    <div class="steps">
+      <div class="step"><span class="step-num">1</span><div><b>Preencha ou envie</b><p>Digite seus dados no formulário ou envie o arquivo que quer converter para PDF.</p></div></div>
+      <div class="step"><span class="step-num">2</span><div><b>Escolha o modelo</b><p>No currículo, selecione 1 dos 4 layouts. Na conversão, é só confirmar o arquivo.</p></div></div>
+      <div class="step"><span class="step-num">3</span><div><b>Baixe o PDF</b><p>O arquivo é gerado na hora, com texto selecionável — pronto para enviar para vagas e empresas.</p></div></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="f-brand">Covil <em>PDF</em></div>
+  <p style="margin:8px auto 0;max-width:640px"><b>Como funciona:</b> seus dados são processados apenas neste momento para gerar o PDF e não ficam salvos. Os PDFs têm texto selecionável (ótimo para enviar por e-mail ou pelo LinkedIn).</p>
+  <p style="margin:6px 0 0;color:var(--faint)">Feito com ❤️ para quem está buscando uma oportunidade.</p>
+</footer>
+
+<script>
+let selectedTemplate = 'modern';
+let selectedFile = null;
+
+// ---------- Modelos ----------
+const TEMPLATES = [
+  {id:'modern', label:'Moderno', desc:'Faixa azul no topo com seu nome. Visual atual e chamativo — ideal para tecnologia e startups.'},
+  {id:'classic', label:'Clássico', desc:'Uma coluna, discreto e formal, com traços sob os títulos. O mais tradicional e seguro.'},
+  {id:'minimal', label:'Minimalista', desc:'Clean, com letras suaves e muito espaço em branco. Elegante e fácil de ler.'},
+  {id:'sidebar', label:'Com lateral', desc:'Coluna lateral verde para contato, habilidades e idiomas. Organizado e moderno.'},
+];
+function miniPreview(type){
+  const lines = `<i style="width:92%"></i><i style="width:78%"></i><i style="width:85%"></i>`;
+  if(type==='modern') return `<div class="pv pv-modern"><div class="pv-modern-top"><i></i><i></i></div><div class="pv-body">${lines}</div></div>`;
+  if(type==='classic') return `<div class="pv pv-classic"><i class="ttl"></i><i class="sub-line"></i><div class="thick"></div>${lines}</div>`;
+  if(type==='minimal') return `<div class="pv pv-minimal"><i class="ttl"></i><i class="sub-line"></i><div class="rule"></div>${lines}</div>`;
+  if(type==='sidebar') return `<div class="pv pv-sidebar"><div class="pv-side"><i></i><i style="width:85%"></i><i style="width:70%"></i><i style="width:80%"></i></div><div class="pv-main"><i class="ttl"></i>${lines}</div></div>`;
+  return `<div class="pv">${lines}</div>`;
+}
+function renderTemplates(){
+  document.getElementById('templateGrid').innerHTML = TEMPLATES.map(t=>`
+    <div class="tpl ${t.id===selectedTemplate?'selected':''}" onclick="selectTemplate('${t.id}')" role="button" tabindex="0" aria-label="Modelo ${t.label}">
+      <span class="tpl-badge">${t.id===selectedTemplate?'✓ Selecionado':'Selecionar'}</span>
+      <div class="tpl-name">${t.label}</div><p>${t.desc}</p>
+      ${miniPreview(t.id)}
+    </div>`).join('');
+}
+function selectTemplate(id){ selectedTemplate=id; renderTemplates(); }
+
+// ---------- Abas ----------
+function showTab(name, btn){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  document.getElementById('tab-resume').classList.toggle('hidden', name!=='resume');
+  document.getElementById('tab-convert').classList.toggle('hidden', name!=='convert');
+}
+function goTab(name){
+  const btn = document.querySelector(`[data-tab="${name}"]`);
+  showTab(name, btn);
+  document.getElementById('app').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+// ---------- Itens repetíveis ----------
+function expItemHTML(){
+  return `<div class="item exp-item">
+    <div class="item-head"><b>💼 Experiência</b><button type="button" class="btn btn-danger" onclick="this.closest('.item').remove()">Remover ✕</button></div>
+    <div class="grid">
+      <div><label>Cargo</label><input class="f-role" placeholder="Ex.: Analista de Marketing"></div>
+      <div><label>Empresa</label><input class="f-company" placeholder="Ex.: Empresa XYZ"></div>
+    </div>
+    <div class="grid3" style="margin-top:12px">
+      <div><label>Início</label><input class="f-start" placeholder="2021"></div>
+      <div><label>Fim</label><input class="f-end" placeholder="Atual"></div>
+      <div><label>Local</label><input class="f-location" placeholder="São Paulo / Remoto"></div>
+    </div>
+    <label style="margin-top:12px">Descrição (uma conquista por linha)</label>
+    <textarea class="f-desc" placeholder="• O que você fez e qual resultado entregou..."></textarea>
+  </div>`;
+}
+function eduItemHTML(){
+  return `<div class="item edu-item">
+    <div class="item-head"><b>🎓 Formação</b><button type="button" class="btn btn-danger" onclick="this.closest('.item').remove()">Remover ✕</button></div>
+    <div class="grid">
+      <div><label>Curso</label><input class="f-degree" placeholder="Ex.: Bacharel em Administração"></div>
+      <div><label>Instituição</label><input class="f-institution" placeholder="Ex.: UFMG"></div>
+    </div>
+    <div class="grid3" style="margin-top:12px">
+      <div><label>Início</label><input class="f-start" placeholder="2018"></div>
+      <div><label>Fim</label><input class="f-end" placeholder="2022"></div>
+      <div><label>Local</label><input class="f-location" placeholder="Belo Horizonte"></div>
+    </div>
+  </div>`;
+}
+function addExp(){ document.getElementById('expList').insertAdjacentHTML('beforeend', expItemHTML()); }
+function addEdu(){ document.getElementById('eduList').insertAdjacentHTML('beforeend', eduItemHTML()); }
+
+function collectItems(cls, map){
+  return [...document.querySelectorAll(cls)].map(el=>{
+    const obj={};
+    for(const [key,sel] of Object.entries(map)){
+      if(!sel){ obj[key]=''; continue; }
+      const inp = el.querySelector(sel);
+      obj[key] = inp ? inp.value.trim() : '';
+    }
+    return obj;
+  }).filter(o=>Object.values(o).some(v=>v));
+}
+
+function parseSkills(){
+  const raw = document.getElementById('skills').value;
+  return raw.split(/[\n,;•]+/).map(s=>s.trim()).filter(Boolean);
+}
+
+async function downloadFrom(url, options, fallbackName){
+  const res = await fetch(url, options);
+  if(!res.ok){
+    let err = 'Erro inesperado';
+    try{ err = (await res.json()).error || err; }catch(e){}
+    throw new Error(err);
+  }
+  const blob = await res.blob();
+  const cd = res.headers.get('Content-Disposition') || '';
+  const m = cd.match(/filename="?([^"]+)"?/);
+  const name = m ? m[1] : fallbackName;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
+}
+
+function setMsg(id, text, ok){
+  const el = document.getElementById(id);
+  el.textContent = text;
+  el.className = 'msg ' + (ok ? 'ok' : 'err');
+}
+
+async function generateResume(){
+  const name = document.getElementById('name').value.trim();
+  if(!name){ setMsg('resumeMsg','⚠️ Preencha pelo menos o seu nome para gerar o currículo.', false); document.getElementById('name').focus(); return; }
+  const btn = document.getElementById('btnGenerate');
+  btn.textContent = '⏳ Gerando...'; btn.classList.add('loading');
+  try{
+    const languages = [];
+    const l1 = document.getElementById('lang1').value.trim();
+    if(l1) languages.push({language:l1, level:document.getElementById('lang1level').value});
+    const l2 = document.getElementById('lang2').value.trim();
+    if(l2) languages.push({language:l2, level:document.getElementById('lang2level').value});
+
+    const data = {
+      name,
+      title: document.getElementById('title').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      location: document.getElementById('location').value.trim(),
+      website: document.getElementById('website').value.trim(),
+      summary: document.getElementById('summary').value.trim(),
+      experience: collectItems('.exp-item', {role:'.f-role', company:'.f-company', start:'.f-start', end:'.f-end', location:'.f-location', description:'.f-desc'}),
+      education: collectItems('.edu-item', {degree:'.f-degree', institution:'.f-institution', start:'.f-start', end:'.f-end', location:'.f-location', description:''}),
+      skills: parseSkills(),
+      languages,
+    };
+    await downloadFrom('/api/resume', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({data, template:selectedTemplate})
+    }, 'covilpdf-curriculo.pdf');
+    setMsg('resumeMsg','✅ Pronto! Seu PDF foi baixado. Boa sorte na vaga! 🚀', true);
+  }catch(e){
+    setMsg('resumeMsg','❌ ' + e.message, false);
+  }finally{
+    btn.innerHTML = '📥 Gerar e baixar meu PDF'; btn.classList.remove('loading');
+  }
+}
+
+function fillExample(){
+  const set=(id,v)=>document.getElementById(id).value=v;
+  set('name','Maria Silva'); set('title','Desenvolvedora de Software');
+  set('email','maria@email.com'); set('phone','(11) 99999-0000');
+  set('location','São Paulo, BR'); set('website','maria.dev');
+  set('summary','Engenheira com 6 anos de experiência em Python e frontend. Foco em construir produtos escaláveis, com boa experiência para o usuário.');
+  set('skills','Python\nReact\nAWS\nDocker\nSQL\nGit');
+  set('lang1','Português'); document.getElementById('lang1level').value='Nativo';
+  set('lang2','Inglês'); document.getElementById('lang2level').value='Avançado';
+  document.getElementById('expList').innerHTML='';
+  document.getElementById('eduList').innerHTML='';
+  addExp(); addEdu();
+  const exp=document.querySelector('.exp-item');
+  exp.querySelector('.f-role').value='Engenheira de Software Sênior';
+  exp.querySelector('.f-company').value='Tech Co'; exp.querySelector('.f-start').value='2021';
+  exp.querySelector('.f-end').value='Atual'; exp.querySelector('.f-location').value='Remoto';
+  exp.querySelector('.f-desc').value='Liderança técnica de time com 5 devs.\nMigração da stack para microserviços reduzindo tempo de deploy em 60%.';
+  const edu=document.querySelector('.edu-item');
+  edu.querySelector('.f-degree').value='Bacharel em Ciência da Computação';
+  edu.querySelector('.f-institution').value='USP'; edu.querySelector('.f-start').value='2014';
+  edu.querySelector('.f-end').value='2018';
+  setMsg('resumeMsg','✏️ Exemplo preenchido! Agora é só trocar pelos seus dados e gerar o PDF.', true);
+}
+
+// ---------- Conversor ----------
+const drop = document.getElementById('drop');
+const fileInput = document.getElementById('fileInput');
+fileInput.addEventListener('change', e=>{ if(e.target.files[0]) setFile(e.target.files[0]); });
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev, e=>{e.preventDefault(); drop.classList.add('over');}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev, e=>{e.preventDefault(); drop.classList.remove('over');}));
+drop.addEventListener('drop', e=>{ const f=e.dataTransfer.files[0]; if(f) setFile(f); });
+drop.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fileInput.click(); }});
+function setFile(f){
+  selectedFile=f;
+  const el=document.getElementById('fileName');
+  el.textContent = '📎 ' + f.name;
+  el.classList.add('show');
+}
+
+async function convertFile(){
+  if(!selectedFile){ setMsg('convertMsg','⚠️ Primeiro escolha um arquivo (imagem, txt ou docx).', false); return; }
+  const btn=document.getElementById('btnConvert');
+  btn.textContent='⏳ Convertendo...'; btn.classList.add('loading');
+  try{
+    const fd=new FormData(); fd.append('file', selectedFile);
+    await downloadFrom('/api/convert', {method:'POST', body:fd}, 'documento.pdf');
+    setMsg('convertMsg','✅ Convertido! Seu PDF foi baixado.', true);
+  }catch(e){
+    setMsg('convertMsg','❌ ' + e.message, false);
+  }finally{
+    btn.innerHTML='🔄 Converter para PDF e baixar'; btn.classList.remove('loading');
+  }
+}
+
+// Início
+renderTemplates();
+addExp();
+addEdu();
+</script>
+</body>
+</html>
